@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:background="@color/bg_dark" app:elevation="0dp">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/SchuberToolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back" app:title="Attendance Timeline" />
+  </com.google.android.material.appbar.AppBarLayout>
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+      android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+      <com.google.android.material.card.MaterialCardView style="@style/SchuberCard"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:padding="16dp">
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvTotalDays" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="30"
+                android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Total" android:textColor="@color/text_secondary" android:textSize="11sp" />
+          </LinearLayout>
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvPresentDays" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="28"
+                android:textColor="@color/color_success" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Present" android:textColor="@color/text_secondary" android:textSize="11sp" />
+          </LinearLayout>
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvAbsentDays" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="2"
+                android:textColor="@color/color_error" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Absent" android:textColor="@color/text_secondary" android:textSize="11sp" />
+          </LinearLayout>
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvAttendancePct" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="93%"
+                android:textColor="@color/primary" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Rate" android:textColor="@color/text_secondary" android:textSize="11sp" />
+          </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/progressAttendance" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="6dp"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="12dp"
+            android:max="100" android:progress="93"
+            android:progressTint="@color/primary" android:progressBackgroundTint="@color/divider" />
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.chip.ChipGroup android:layout_width="wrap_content"
+          android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+          app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/chipToday"
+            style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Today" android:checked="true" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipWeek"
+            style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="This Week" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipMonth"
+            style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="This Month" />
+      </com.google.android.material.chip.ChipGroup>
+      <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleSmall"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:visibility="gone" android:indeterminateTint="@color/primary"
+          android:layout_gravity="center" />
+      <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvTimeline"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

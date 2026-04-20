@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:background="@color/bg_dark" app:elevation="0dp">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/SchuberToolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back" app:title="Settings" />
+  </com.google.android.material.appbar.AppBarLayout>
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+      android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:id="@+id/rowProfile"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:clickable="true" android:focusable="true">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp"
+              android:src="@drawable/ic_person_placeholder" android:tint="@color/primary" />
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Profile" android:textColor="@color/text_primary" android:textSize="15sp" />
+          </LinearLayout>
+          <ImageView android:layout_width="20dp" android:layout_height="20dp"
+              android:src="@drawable/ic_chevron_right" android:tint="@color/text_hint" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowNotifications"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:clickable="true" android:focusable="true" android:layout_marginTop="4dp">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp"
+              android:src="@drawable/ic_notification" android:tint="@color/primary" />
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Notification Preferences" android:textColor="@color/text_primary" android:textSize="15sp" />
+          </LinearLayout>
+          <ImageView android:layout_width="20dp" android:layout_height="20dp"
+              android:src="@drawable/ic_chevron_right" android:tint="@color/text_hint" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowHelp"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:clickable="true" android:focusable="true" android:layout_marginTop="4dp">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp"
+              android:src="@drawable/ic_notification" android:tint="@color/primary" />
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Help &amp; FAQ" android:textColor="@color/text_primary" android:textSize="15sp" />
+          </LinearLayout>
+          <ImageView android:layout_width="20dp" android:layout_height="20dp"
+              android:src="@drawable/ic_chevron_right" android:tint="@color/text_hint" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowSupport"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:clickable="true" android:focusable="true" android:layout_marginTop="4dp">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp"
+              android:src="@drawable/ic_notification" android:tint="@color/primary" />
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Contact Support" android:textColor="@color/text_primary" android:textSize="15sp" />
+          </LinearLayout>
+          <ImageView android:layout_width="20dp" android:layout_height="20dp"
+              android:src="@drawable/ic_chevron_right" android:tint="@color/text_hint" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginVertical="16dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="App Version 1.0.0" android:textColor="@color/text_hint"
+            android:textSize="11sp" android:layout_gravity="center" android:layout_marginBottom="24dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLogout"
+            style="@style/SchuberButton.Danger" android:layout_width="match_parent"
+            android:layout_height="48dp" android:text="Logout" />
+      </LinearLayout>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

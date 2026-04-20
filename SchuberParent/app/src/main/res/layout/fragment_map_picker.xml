@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+  <fragment android:id="@+id/pickerMap"
+      android:name="com.google.android.gms.maps.SupportMapFragment"
+      android:layout_width="match_parent" android:layout_height="match_parent"
+      app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+  <ImageView android:layout_width="32dp" android:layout_height="32dp"
+      android:src="@drawable/ic_my_location" android:tint="@color/color_error"
+      android:layout_marginBottom="0dp"
+      app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+  <com.google.android.material.card.MaterialCardView
+      style="@style/SchuberCard" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_margin="16dp"
+      app:layout_constraintBottom_toBottomOf="parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+      <TextView android:id="@+id/tvSelectedAddress"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="Move the map to select a location"
+          android:textColor="@color/text_primary" android:textSize="14sp"
+          android:layout_marginBottom="12dp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:weightSum="2">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMyLocation"
+            style="@style/SchuberButton.Outlined" android:layout_width="0dp"
+            android:layout_height="44dp" android:layout_weight="1"
+            android:text="My Location" android:layout_marginEnd="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConfirmLocation"
+            style="@style/SchuberButton" android:layout_width="0dp"
+            android:layout_height="44dp" android:layout_weight="1" android:text="Confirm" />
+      </LinearLayout>
+    </LinearLayout>
+  </com.google.android.material.card.MaterialCardView>
+  <com.google.android.material.floatingactionbutton.FloatingActionButton
+      android:id="@+id/btnMyLocationFab"
+      android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:src="@drawable/ic_my_location" app:backgroundTint="@color/bg_card"
+      app:tint="@color/primary" app:fabSize="mini"
+      android:layout_margin="16dp"
+      app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toTopOf="@+id/cardConfirm"
+      android:visibility="gone" />
+</androidx.constraintlayout.widget.ConstraintLayout>

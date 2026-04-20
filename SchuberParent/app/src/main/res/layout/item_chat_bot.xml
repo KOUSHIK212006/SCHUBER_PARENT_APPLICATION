@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:padding="12dp" android:gravity="left" android:orientation="horizontal">
+  <com.google.android.material.card.MaterialCardView xmlns:app="http://schemas.android.com/apk/res-auto"
+      style="@style/SchuberCard" android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="0.7" android:layout_marginEnd="40dp">
+    <TextView android:id="@+id/tvMessage" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:padding="12dp"
+        android:textColor="@color/text_primary" android:textSize="13sp" />
+  </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

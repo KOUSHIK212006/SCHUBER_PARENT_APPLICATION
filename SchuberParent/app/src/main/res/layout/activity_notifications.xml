@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:background="@color/bg_dark" app:elevation="0dp">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/SchuberToolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back" app:title="Notifications" />
+  </com.google.android.material.appbar.AppBarLayout>
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+      android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:gravity="center_vertical"
+          android:layout_marginBottom="12dp">
+        <com.google.android.material.chip.ChipGroup android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" app:singleSelection="true">
+          <com.google.android.material.chip.Chip android:id="@+id/chipAll"
+              style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+              android:layout_height="wrap_content" android:text="All" android:checked="true" />
+          <com.google.android.material.chip.Chip android:id="@+id/chipToday"
+              style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+              android:layout_height="wrap_content" android:text="Today" />
+          <com.google.android.material.chip.Chip android:id="@+id/chipWeek"
+              style="@style/SchuberChip.Filter" android:layout_width="wrap_content"
+              android:layout_height="wrap_content" android:text="Week" />
+        </com.google.android.material.chip.ChipGroup>
+        <TextView android:id="@+id/btnMarkAllRead"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Mark all" android:textColor="@color/primary" android:textSize="12sp"
+            android:clickable="true" android:focusable="true" android:padding="4dp" />
+      </LinearLayout>
+      <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleSmall"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:visibility="gone" android:indeterminateTint="@color/primary"
+          android:layout_gravity="center" />
+      <LinearLayout android:id="@+id/layoutEmpty"
+          android:layout_width="match_parent" android:layout_height="200dp"
+          android:gravity="center" android:orientation="vertical" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="No notifications" android:textColor="@color/text_hint" android:textSize="14sp" />
+      </LinearLayout>
+      <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvNotifications"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp">
+  <ImageView android:layout_width="64dp" android:layout_height="64dp"
+      android:layout_gravity="center" android:src="@drawable/ic_sos"
+      android:tint="@color/sos_red" android:layout_marginBottom="16dp" />
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="Send Emergency Alert?" android:textColor="@color/text_primary"
+      android:textSize="20sp" android:textStyle="bold" android:gravity="center"
+      android:layout_marginBottom="8dp" />
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="This will immediately alert the driver, school, and emergency services."
+      android:textColor="@color/text_secondary" android:textSize="14sp"
+      android:gravity="center" android:layout_marginBottom="16dp" />
+  <TextView android:id="@+id/tvCountdown" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:text="Auto-cancel in 10s"
+      android:textColor="@color/text_hint" android:textSize="12sp" android:gravity="center"
+      android:layout_marginBottom="16dp" />
+</LinearLayout>

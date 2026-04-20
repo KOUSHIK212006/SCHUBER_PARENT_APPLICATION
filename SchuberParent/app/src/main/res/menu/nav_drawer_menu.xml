@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_home"       android:icon="@drawable/ic_home"       android:title="Home Dashboard" android:checked="true"/>
+        <item android:id="@+id/nav_tracking"   android:icon="@drawable/ic_van_marker" android:title="Live Tracking"/>
+        <item android:id="@+id/nav_students"   android:icon="@drawable/ic_person"     android:title="My Children"/>
+        <item android:id="@+id/nav_driver"     android:icon="@drawable/ic_driver"     android:title="Driver Details"/>
+        <item android:id="@+id/nav_attendance" android:icon="@drawable/ic_calendar"   android:title="Attendance"/>
+    </group>
+    <group>
+        <item android:id="@+id/nav_payments"   android:icon="@drawable/ic_payment"    android:title="Subscription"/>
+        <item android:id="@+id/nav_lost_found" android:icon="@drawable/ic_lost_found" android:title="Lost &amp; Found"/>
+        <item android:id="@+id/nav_medical"    android:icon="@drawable/ic_medical"    android:title="Medical Emergency"/>
+        <item android:id="@+id/nav_ai_chat"    android:icon="@drawable/ic_ai"         android:title="AI Assistant"/>
+    </group>
+    <group>
+        <item android:id="@+id/nav_profile"    android:icon="@drawable/ic_settings"   android:title="Profile &amp; Settings"/>
+        <item android:id="@+id/nav_settings"   android:icon="@drawable/ic_settings"   android:title="Settings"/>
+        <item android:id="@+id/nav_logout"     android:icon="@drawable/ic_logout"     android:title="Logout"/>
+    </group>
+</menu>

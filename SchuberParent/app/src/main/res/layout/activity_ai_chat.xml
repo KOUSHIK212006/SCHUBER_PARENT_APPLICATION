@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark" android:orientation="vertical">
+  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:background="@color/bg_dark" app:elevation="0dp">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/SchuberToolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back" app:title="Schuber AI" />
+  </com.google.android.material.appbar.AppBarLayout>
+  <com.google.android.material.chip.ChipGroup android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingVertical="8dp"
+      app:chipSpacingHorizontal="4dp">
+    <com.google.android.material.chip.Chip android:id="@+id/chipLocation"
+        style="@style/SchuberChip" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Where is my child?" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipDelay"
+        style="@style/SchuberChip" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Why is van late?" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipDriver"
+        style="@style/SchuberChip" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Contact driver" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipAttendance"
+        style="@style/SchuberChip" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Attendance" />
+  </com.google.android.material.chip.ChipGroup>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+  <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvChat"
+      android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:padding="12dp" android:clipToPadding="false" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:padding="12dp"
+      android:background="@color/bg_card" android:gravity="center_vertical">
+    <com.google.android.material.textfield.TextInputLayout style="@style/SchuberTextInput"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginEnd="8dp" android:hint="Type a message">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etMessage"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textColor="@color/text_primary" android:imeOptions="actionSend"
+          android:inputType="textMultiLine" android:maxLines="3" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/btnSend"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:src="@drawable/ic_send" app:backgroundTint="@color/primary"
+        app:tint="@color/bg_dark" app:fabSize="mini" />
+  </LinearLayout>
+</LinearLayout>

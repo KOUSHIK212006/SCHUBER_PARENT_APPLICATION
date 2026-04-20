@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical">
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:background="@color/bg_dark" app:elevation="0dp">
+      <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/SchuberToolbar"
+          android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+          app:navigationIcon="@drawable/ic_back" app:title="Contact Support" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout android:id="@+id/layoutForm"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+      <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilName"
+          style="@style/SchuberTextInput" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:hint="Name" android:layout_marginBottom="14dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilEmail"
+          style="@style/SchuberTextInput" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:hint="Email" android:layout_marginBottom="14dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEmail"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary" android:inputType="textEmailAddress" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilMessage"
+          style="@style/SchuberTextInput" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:hint="Message" android:layout_marginBottom="20dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etMessage"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minLines="4" android:gravity="top" android:textColor="@color/text_primary" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleSmall"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:visibility="gone" android:indeterminateTint="@color/primary"
+          android:layout_gravity="center" android:layout_marginBottom="8dp" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnSubmit"
+          style="@style/SchuberButton" android:layout_width="match_parent"
+          android:layout_height="52dp" android:text="Submit" android:layout_marginBottom="12dp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:weightSum="2">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCallSupport"
+            style="@style/SchuberButton.Outlined" android:layout_width="0dp"
+            android:layout_height="48dp" android:layout_weight="1" android:text="Call Support"
+            android:layout_marginEnd="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnEmailSupport"
+            style="@style/SchuberButton.Outlined" android:layout_width="0dp"
+            android:layout_height="48dp" android:layout_weight="1" android:text="Email Support" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/layoutSuccess"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:padding="40dp"
+        android:visibility="gone">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:text="Message Received!" android:textColor="@color/color_success"
+          android:textSize="20sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:text="We will respond within 2 hours"
+          android:textColor="@color/text_secondary" android:textSize="14sp" android:gravity="center" />
+    </LinearLayout>
+  </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/color_background">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/color_background" app:navigationIcon="@drawable/ic_close"
+        app:navigationIconTint="@color/color_text_primary" app:title="Create Account"
+        app:titleTextColor="@color/color_text_primary"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="24dp">
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilName"
+                style="@style/Widget.SchuberParent.TextInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Full Name" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textPersonName" android:textColor="@color/color_text_primary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilEmail"
+                style="@style/Widget.SchuberParent.TextInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Email Address" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEmail"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" android:textColor="@color/color_text_primary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPhone"
+                style="@style/Widget.SchuberParent.TextInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Phone Number" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPhone"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="phone" android:textColor="@color/color_text_primary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPassword"
+                style="@style/Widget.SchuberParent.TextInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Password" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textPassword" android:textColor="@color/color_text_primary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilConfirmPassword"
+                style="@style/Widget.SchuberParent.TextInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Confirm Password" android:layout_marginBottom="20dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textPassword" android:textColor="@color/color_text_primary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <CheckBox android:id="@+id/cbTerms"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="I agree to Terms &amp; Conditions"
+                android:textColor="@color/color_text_secondary"
+                android:buttonTint="@color/color_primary" android:layout_marginBottom="20dp"/>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSignup"
+                style="@style/Widget.SchuberParent.Button"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:text="@string/create_account"/>
+
+            <ProgressBar android:id="@+id/progressBar"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:visibility="gone"
+                android:indeterminateTint="@color/color_primary" android:layout_marginTop="8dp"/>
+
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center"
+                android:layout_gravity="center" android:layout_marginTop="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/already_have_account" android:textColor="@color/color_text_secondary"/>
+                <TextView android:id="@+id/tvLogin"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/log_in" android:textColor="@color/color_primary"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
